@@ -46,9 +46,9 @@ jobs:
             --admin_password=ci --admin_email=admin@example.com --skip-email
           wp plugin install woocommerce --activate --quiet
           ln -s "$GITHUB_WORKSPACE/plugin" wp-content/plugins/woocommerce-order-sync
-          # The first load after installing WooCommerce redirects to its setup wizard and
-          # stops there, with exit code 0. That load must not be the activation.
-          wp option get home || true
+          # The first admin load after installing WooCommerce redirects to its setup
+          # wizard and stops there, with exit code 0. So the first call can do nothing.
+          wp plugin activate woocommerce-order-sync
           wp plugin activate woocommerce-order-sync
           wp plugin is-active woocommerce-order-sync
           wp plugin list
