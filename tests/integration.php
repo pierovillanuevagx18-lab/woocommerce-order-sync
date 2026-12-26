@@ -8,6 +8,8 @@
 use OrderSync\Settings;
 use OrderSync\Sync;
 
+add_filter( 'pre_wp_mail', '__return_true' ); // Nobody receives test emails.
+
 $sent    = array();
 $answers = array();
 $failed  = 0;
