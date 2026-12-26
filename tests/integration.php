@@ -5,8 +5,6 @@
  * Only the external API is simulated. It writes to the database, so use a test site.
  */
 
-declare( strict_types=1 );
-
 use OrderSync\Settings;
 use OrderSync\Sync;
 
